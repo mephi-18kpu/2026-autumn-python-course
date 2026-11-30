@@ -2,11 +2,16 @@
 
 # System imports
 from abc import ABC, abstractmethod
+<<<<<<< HEAD
 from collections.abc import Iterator
 from math import isfinite
 
 # External imports
 import numpy as np
+=======
+
+# External imports
+>>>>>>> origin/master
 
 # User imports
 from vector2d import Vector2D
@@ -15,6 +20,7 @@ from vector2d import Vector2D
 
 
 class Trajectory(ABC):
+<<<<<<< HEAD
     """Параметрическая кривая на плоскости со шкалой обхода."""
 
     def __init__(self, *, t_values: np.ndarray | None = None) -> None:
@@ -42,12 +48,16 @@ class Trajectory(ABC):
         if t_values.ndim != 1:
             raise ValueError("Шкала обхода должна быть одномерным массивом")
         self._t_values = t_values.copy()
+=======
+    """Параметрическая кривая на плоскости."""
+>>>>>>> origin/master
 
     @abstractmethod
     def __call__(self, t: float) -> Vector2D:
         """Вернуть положение на кривой для параметра t."""
         ...
 
+<<<<<<< HEAD
     def __iter__(self) -> Iterator[Vector2D]:
         """Вычислять точки по заданной шкале.
 
@@ -57,10 +67,13 @@ class Trajectory(ABC):
         for t in self._t_values:
             yield self(float(t))
 
+=======
+>>>>>>> origin/master
 
 class TrajectoryFactory(ABC):
     """Создать траекторию по параметрам из консоли."""
 
+<<<<<<< HEAD
     def from_console(self) -> Trajectory:
         """Запросить параметры кривой и шкалу обхода.
 
@@ -104,3 +117,9 @@ class TrajectoryFactory(ABC):
             if count >= 2:
                 return np.linspace(start, stop, count)
             print("Введите число не меньше двух.")
+=======
+    @abstractmethod
+    def from_console(self) -> Trajectory:
+        """Прочитать параметры кривой и вернуть траекторию."""
+        ...
+>>>>>>> origin/master

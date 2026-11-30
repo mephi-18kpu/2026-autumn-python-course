@@ -6,7 +6,10 @@
 
 # User imports
 from .base import Trajectory, TrajectoryFactory
+<<<<<<< HEAD
 from .elliptic import EllipticTrajectory, EllipticTrajectoryFactory
+=======
+>>>>>>> origin/master
 from .linear import LinearTrajectory, LinearTrajectoryFactory
 
 #############################################
@@ -16,6 +19,9 @@ __all__ = [
     "TrajectoryFactory",
     "LinearTrajectory",
     "LinearTrajectoryFactory",
+<<<<<<< HEAD
     "EllipticTrajectory",
     "EllipticTrajectoryFactory",
+=======
+>>>>>>> origin/master
 ]

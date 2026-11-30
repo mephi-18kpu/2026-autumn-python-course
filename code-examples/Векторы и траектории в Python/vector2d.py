@@ -1,7 +1,10 @@
 """Двумерный вектор и примеры операций с ним."""
 
 # System imports
+<<<<<<< HEAD
 import operator
+=======
+>>>>>>> origin/master
 from math import hypot
 from types import NotImplementedType
 
@@ -115,8 +118,15 @@ class Vector2D:
                 index = 1
             else:
                 raise KeyError(f"У вектора есть только компоненты x и y. Получен ключ {key!r}")
+<<<<<<< HEAD
         else:
             index = operator.index(key)
+=======
+        elif isinstance(key, int):
+            index = key
+        else:
+            raise TypeError("Ключ должен быть целым индексом или именем компоненты")
+>>>>>>> origin/master
         if index < 0:
             index += size
         if not 0 <= index < size:
