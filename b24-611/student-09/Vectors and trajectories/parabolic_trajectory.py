@@ -21,7 +21,7 @@ class ParabolicTrajectory(Trajectory):
         self._c = c
 
     def __call__(self, t: float|int):
-        return(self._a * t * t + self._b * t + self._c)
+        return Vector2d(t, self._a * t * t + self._b * t + self._c)
 
 class ParabolicTrajectoryFactory(TrajectoryFactory):
 
@@ -37,14 +37,14 @@ if __name__ == '__main__':
     check=float(input('Введите проверочное значение '))
     print(f'Значение параболы при данном параметре {parabola(check)}')
 
-    start_point = float(input('Graph start point '))
-    end_point = float(input('Graph end point '))
-    num = int(input('number of points '))
-    if not isinstance(num, int):
-        raise ValueError('Число точек должно быть целым ')
-    x_vals = np.linspace(start_point, end_point, num)
-    y_vals = parabola(x_vals)
+start_point = float(input('Graph start point '))
+end_point = float(input('Graph end point '))
+num = int(input('number of points '))
+if not isinstance(num, int):
+    raise ValueError('Число точек должно быть целым ')
+x_vals = np.linspace(start_point, end_point, num)
+y_vals = parabola(x_vals)
 
-    fig, ax = plt.subplots(1, 1, figsize=(8, 4))
-    ax.plot(x_vals, y_vals, color='tab:blue')
-    plt.show()
+fig, ax = plt.subplots(1, 1, figsize=(8, 4))
+ax.plot(x_vals, parabola(x_vals).y, color='tab:blue')
+plt.show()
