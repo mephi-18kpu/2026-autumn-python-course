@@ -3,10 +3,10 @@ import json
 
 
 
-_cache_filename = Path(__file__).resolve() / 'cache.json'
+_cache_filename = Path(__file__).resolve().parent / 'cache.json'
 
 
-def confifm_from_console():
+def confirm_from_console():
     chose = input("Введите 1 для подтверждения, 0 для отказа:\t")
     if chose in ['1'] or chose == '':
         return True
@@ -14,7 +14,7 @@ def confifm_from_console():
         return False
     else:
         print("Ошибка ввода!")
-        return confifm_from_console()
+        return confirm_from_console()
 def get_cache() -> dict[str, object]:
     load_data = {
         'ComPort': {
