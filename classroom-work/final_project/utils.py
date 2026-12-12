@@ -3,7 +3,7 @@ import json
 
 
 # Путь к кеш-файлу
-_cache_filename = Path(__file__).resolve() / 'cache.json'
+_cache_filename = Path(__file__).resolve().parent / 'cache.json'
 
 
 def confirm_from_console():
