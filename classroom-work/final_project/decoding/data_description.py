@@ -16,3 +16,8 @@ class ImuData(NamedTuple):
         return (f'Time: {self.time}\n'
                 f'Acc:  {self.acc}\n'
                 f'Gyro: {self.gyro}')
+
+class ImuDataIndexes():
+    time_index = 4
+    acc_index = 8
+    gyro_index = 20
