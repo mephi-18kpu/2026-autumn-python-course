@@ -106,4 +106,4 @@ class ImuDecoder:
         time = bytes_to_uint32(byte_list[ImuDataIndexes.time_index : ImuDataIndexes.time_index + 4])
 
         package = ImuData(time, acc, gyro)
-        
+
