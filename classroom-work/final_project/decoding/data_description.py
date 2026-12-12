@@ -16,3 +16,9 @@ class ImuData(NamedTuple):
         return (f'Time: {self.time}\n'
                 f'Acc:  {self.acc}\n'
                 f'Gyro: {self.gyro}')
+
+
+class ImuDataIndexes:
+    time_index = 4   #время идет с 4 байта
+    acc_index  = 8   #ускорение идет с 8 байта
+    gyro_index = 20  #угловое ускорение 3 раза по флоту который 4 байта
