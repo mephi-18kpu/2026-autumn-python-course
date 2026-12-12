@@ -1,0 +1,63 @@
+import os
+import io
+
+from pathlib import Path
+
+from  ..utils import get_cache, confirm_from_console, save_cache
+from .byte_source import ByteSourceFactory, ByteSource
+
+
+class FileSource(ByteSource):
+    _bin_file: io.BufferedRandom
+
+    def __init__(self, file_name: Path):
+        self._filename = file_name
+
+    def setup(self):
+        self._bin_file = self._filename.open()
+
+    def cleanup(self):
+        self._bin_file.close()
+
+    def read_byte(self):
+        return self._bin_file.read(1)
+
+class FileSourceFactory(ByteSourceFactory):
+    _filename: Path
+
+    def __init__(self):
+        self._cache_data = get_cache()
+
+        try:
+            _cache_filename = self._cache_data['FileSource']['filename']
+            print(f"Использовать файл {_cache_filename} в качестве источника данных?")
+            user_confirmation = confirm_from_console()
+
+            if user_confirmation:
+                _cache_file = Path(_cache_filename).resolve()
+                if _cache_file.is_file():
+                    self._filename = _cache_file
+                else:
+                    print(f"Не удалось найти файл {_cache_filename}")
+                    self._load_byte_source_params_from_console()
+            else:
+                self._load_byte_source_params_from_console()
+        except KeyError:
+            self._load_byte_source_params_from_console()
+    def get_byte_source(self) -> FileSource:
+        if self._filename:
+            return FileSource(self._filename)
+
+        raise RuntimeError("Имя файла не задано!")
+
+    def _load_byte_source_params_from_console(self) -> None:
+        user_filename = input("Введите абсолютный путь к файлу с записанными данными:\n")
+        user_file = Path(user_filename).resolve()
+
+        if user_file.is_file():
+            self._filename = user_file
+            self._cache_data['FileSource']['filename'] = user_filename
+        else:
+            print(f"Не удалось найти файл {user_filename}!\n"
+                  f"Проверьте корректность ввода.\n")
+            exit(1)
