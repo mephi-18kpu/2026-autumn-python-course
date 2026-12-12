@@ -35,7 +35,6 @@ def save_cache(cache: dict[str, object]):
         json.dump(cache, file, ensure_ascii=False, indent=4)
 
 
-
 def confirm_from_console() -> bool:
     chose = input("Введите 1 для подтверждения, 0 для отказа:\t")
     if chose in ['1']:
