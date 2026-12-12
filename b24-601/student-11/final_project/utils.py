@@ -1,0 +1,46 @@
+import json
+from pathlib import Path
+
+
+_cache_filename = Path(__file__).resolve() / 'cache.json'
+
+
+def confirm_from_console():
+    chose = input("Введтье 1 для подтверждения, 0 для отказа:\t")
+    if chose in ['1']:
+        return True
+    elif chose in ['0']:
+        return False
+    else:
+        print("Ошибка вызова!")
+        return confirm_from_console()
+
+
+def get_cash() -> dict[str, object]:
+    loaded_data = {
+        'ComPort': {
+            #'port': {
+            #    'name': '',
+            #    'desc': '',
+            #    'hwid': '',
+            #    'baud_rate': ''
+            #}
+        },
+        'FileSource': {
+            #'file_name': ''
+        }
+    }
+
+    try:
+        if _cache_filename.is_file():
+            with _cache_filename.open("r", encoding="utf-8") as file:
+                loaded_data = json.load(file)
+    except Exception as error:
+        print(error)
+
+    return loaded_data
+
+
+def save_cache(cache: dict[str, object]):
+    with _cache_filename.open("w", encoding="utf-8") as file:
+        json.dump(cache, file, ensure_ascii=False, indent=4)
