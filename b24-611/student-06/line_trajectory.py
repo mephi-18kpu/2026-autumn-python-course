@@ -1,5 +1,5 @@
 from base_trajectory import Trajectory, TrajectoryFactory
-from vector2D import Vector2D
+from vector2d import Vector2D
 
 class LinearTrajectory(Trajectory):
     def __init__ (self, start_pos: Vector2D, direction: Vector2D):
