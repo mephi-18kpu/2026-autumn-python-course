@@ -1,0 +1,7 @@
+sensor_a.txt: count=5, min=10.0, max=13.0, mean=11.6, std=1.0198039027185568, above_mean=3
+sensor_b.txt: count=4, min=18.0, max=21.0, mean=19.5, std=1.118033988749895, above_mean=2
+sensor_c.txt: count=6, min=8.0, max=8.2, mean=8.1, std=0.08164965809277232, above_mean=2
+sensor_d.txt: count=7, min=12.0, max=19.0, mean=15.571428571428571, std=2.4411439272335804, above_mean=4
+
+Наибольшее среднее: sensor_b.txt
+Наименьшее стандартное отклонение: sensor_c.txt
