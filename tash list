@@ -1,0 +1,10 @@
+[33m697b791[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mstudent/b24-601/student-07[m[33m)[m HEAD@{0}: checkout: moving from дашулька to student/b24-601/student-07
+[33ma8b4373[m[33m ([m[1;31morigin/student/b24-601/student-07[m[33m, [m[1;32mдашулька[m[33m)[m HEAD@{1}: checkout: moving from student/b24-601/student-23 to дашулька
+[33m2cccac5[m[33m ([m[1;31morigin/student/b24-601/student-23[m[33m, [m[1;32mstudent/b24-601/student-23[m[33m)[m HEAD@{2}: checkout: moving from student/b24-601/student-07 to student/b24-601/student-23
+[33m697b791[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mstudent/b24-601/student-07[m[33m)[m HEAD@{3}: commit: дз за второй полусем
+[33ma8b4373[m[33m ([m[1;31morigin/student/b24-601/student-07[m[33m, [m[1;32mдашулька[m[33m)[m HEAD@{4}: commit: дз за второй полусем, ну и немного за первый, я просто забывала пушить
+[33mc39aa5d[m HEAD@{5}: commit (merge): Merge remote-tracking branch 'origin/master' into student/b24-601/student-07
+[33m2ea6953[m HEAD@{6}: reset: moving to HEAD
+[33m2ea6953[m HEAD@{7}: reset: moving to HEAD
+[33m2ea6953[m HEAD@{8}: reset: moving to HEAD
+[33m2ea6953[m HEAD@{9}: reset: moving to HEAD
