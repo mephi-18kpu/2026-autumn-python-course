@@ -37,7 +37,7 @@ python -m pip install numpy matplotlib
 Из корневой папки проекта выполните:
 
 ```bash
-python main.py
+python main1.py
 ```
 
 Либо откройте `main.py` в PyCharm и выберите запуск файла.
