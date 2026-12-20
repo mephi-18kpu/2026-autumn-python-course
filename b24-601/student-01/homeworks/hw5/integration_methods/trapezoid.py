@@ -1,9 +1,7 @@
 import math
 
-
 import numpy as np
 from numpy.typing import NDArray
-
 
 from .type_aliases import Integrand
 
@@ -14,9 +12,11 @@ def integrate_trapezoid(
 ) -> float:
     if nodes.ndim != 1 or nodes.size < 2:
         raise ValueError("Нужен одномерный массив минимум из двух узлов.")
+    if np.any(np.diff(nodes) <= 0):
+        raise ValueError("Узлы сетки должны строго возрастать.")
 
-    # А что не через _step?
-    h = float(nodes[-1] - nodes[0]) / (nodes.size - 1)
     values = [function(float(x)) for x in nodes]
-    inner = math.fsum(values[1:-1])
-    return h * (values[0] / 2.0 + inner + values[-1] / 2.0)
+    return math.fsum(
+        float(b - a) * (fa + fb) / 2.0
+        for a, b, fa, fb in zip(nodes[:-1], nodes[1:], values[:-1], values[1:])
+    )
