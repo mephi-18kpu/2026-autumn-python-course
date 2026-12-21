@@ -1,26 +1,13 @@
-from time import time, sleep
-
-def empty_decorator(func):
-    def wrapper():
-        result = func()
-        return result
-    return wrapper()
-
-def timer(func):
+def log_call(function):
     def wrapper(*args, **kwargs):
-        start_time = time()
-        print(f"Время начала: {start_time}")
+        print(f"{function.__name__}: args={args}, kwargs={kwargs}")
+        return function(*args, **kwargs)
 
-        result = func(*args, **kwargs)
+    return wrapper
 
-        end_time = time()
-        print(f"Время выполнения: {end_time - start_time}")
 
-        return result
-    return wrapper()
+@log_call
+def add(a, b):
+    return a + b
 
-@empty_decorator
-def my_func(a, b):
-    print("Myfunc")
-
-my_func(1, 2)
+print(add(2, b=3))
