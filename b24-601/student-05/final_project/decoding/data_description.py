@@ -17,5 +17,7 @@ class ImuData(NamedTuple):
                 f'Acc: {self.acc}\n'
                 f'Gyro: {self.gyro}')
 
-data = ImuData(time=1.5, acc = TriaxialData(1,2,3), gyro = TriaxialData(10,20,30))
-print(data)
+class ImuDataIndexes:
+    time_index = 4
+    acc_index = 8
+    gyro_index = 20
