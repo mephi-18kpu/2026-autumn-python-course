@@ -1,0 +1,5 @@
+{
+    "source": "file",
+    "log_path": "example_file.log",
+    "max_packets": 50
+}
